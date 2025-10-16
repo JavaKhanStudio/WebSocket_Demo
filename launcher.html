@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<body>
+    <h2>Open 4 Chat Windows (1 per corner)</h2>
+    <button onclick="openChats()">Launch</button>
+
+    <script>
+        function openChats() {
+            const width = 400;
+            const height = 300;
+            const screenW = window.screen.availWidth;
+            const screenH = window.screen.availHeight;
+
+            const positions = [
+                { left: 0, top: 0 },
+                { left: screenW - width, top: 0 },
+                { left: 0, top: screenH - height },
+                { left: screenW - width, top: screenH - height }
+            ];
+
+            positions.forEach((pos, i) => {
+                window.open(
+                    'index.html?user=User' + (i + 1),
+                    '_blank',
+                    `width=${width},height=${height},left=${pos.left},top=${pos.top}`
+                );
+            });
+        }
+    </script>
+</body>
+
+</html>
